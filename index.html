@@ -42,6 +42,10 @@
                 <a href="#ambiente">Ambiente</a>
                 <a href="#eventos">Eventos</a>
                 <a href="#contato">Contato</a>
+                <button class="cart-btn" id="cartToggle">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
             </div>
         </nav>
     </header>
@@ -66,109 +70,205 @@
         </div>
 
         <div class="menu-items" id="cafe">
-            <div class="menu-item">
+            <div class="menu-item" data-id="1" data-name="Espresso Tradicional" data-price="5.00" data-category="cafe">
                 <img src="img/Espresso Tradicional.jpg" alt="Espresso Tradicional">
                 <div class="menu-item-content">
                     <h3>Espresso Tradicional</h3>
                     <p>Café puro e encorpado, perfeito para os amantes de café forte</p>
-                    <span class="price">R$ 5,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 5,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(1, 'Espresso Tradicional', 5.00, 'img/Espresso Tradicional.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="1"></div>
                 </div>
             </div>
-            <div class="menu-item">
+            <div class="menu-item" data-id="2" data-name="Cappuccino Italiano" data-price="8.00" data-category="cafe">
                 <img src="img/Cappuccino Italiano.jpg" alt="Cappuccino Italiano">
                 <div class="menu-item-content">
                     <h3>Cappuccino Italiano</h3>
                     <p>Café espresso com leite vaporizado e espuma cremosa</p>
-                    <span class="price">R$ 8,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 8,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(2, 'Cappuccino Italiano', 8.00, 'img/Cappuccino Italiano.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="2"></div>
                 </div>
             </div>
-            <div class="menu-item">
+            <div class="menu-item" data-id="3" data-name="Latte Art" data-price="9.00" data-category="cafe">
                 <img src="img/Latte Art.jpg" alt="Latte Art">
                 <div class="menu-item-content">
                     <h3>Latte Art</h3>
                     <p>Café com leite decorado artisticamente</p>
-                    <span class="price">R$ 9,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 9,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(3, 'Latte Art', 9.00, 'img/Latte Art.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="3"></div>
                 </div>
             </div>
         </div>
 
         <div class="menu-items hidden" id="bebidas">
-            <div class="menu-item">
+            <div class="menu-item" data-id="4" data-name="Limonada Suíça" data-price="12.00" data-category="bebidas">
                 <img src="img/Limonada Suíça.jpg" alt="Limonada Suíça">
                 <div class="menu-item-content">
                     <h3>Limonada Suíça</h3>
                     <p>Limão siciliano batido com gelo e hortelã</p>
-                    <span class="price">R$ 12,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 12,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(4, 'Limonada Suíça', 12.00, 'img/Limonada Suíça.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="4"></div>
                 </div>
             </div>
-            <div class="menu-item">
+            <div class="menu-item" data-id="5" data-name="Smoothie de Frutas" data-price="14.00" data-category="bebidas">
                 <img src="img/Smoothie de Frutas.jpg" alt="Smoothie de Frutas">
                 <div class="menu-item-content">
                     <h3>Smoothie de Frutas</h3>
                     <p>Mix de frutas frescas batidas com iogurte</p>
-                    <span class="price">R$ 14,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 14,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(5, 'Smoothie de Frutas', 14.00, 'img/Smoothie de Frutas.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="5"></div>
                 </div>
             </div>
-            <div class="menu-item">
+            <div class="menu-item" data-id="6" data-name="Chá Gelado" data-price="8.00" data-category="bebidas">
                 <img src="img/Chá Gelado.jpg" alt="Chá Gelado">
                 <div class="menu-item-content">
                     <h3>Chá Gelado</h3>
                     <p>Chá natural com frutas cítricas</p>
-                    <span class="price">R$ 8,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 8,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(6, 'Chá Gelado', 8.00, 'img/Chá Gelado.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="6"></div>
                 </div>
             </div>
         </div>
 
         <div class="menu-items hidden" id="doces">
-            <div class="menu-item">
+            <div class="menu-item" data-id="7" data-name="Brownie" data-price="6.50" data-category="doces">
                 <img src="img/Brownie.jpg" alt="Brownie">
                 <div class="menu-item-content">
                     <h3>Brownie</h3>
                     <p>Chocolate meio amargo com nozes</p>
-                    <span class="price">R$ 6,50</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 6,50</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(7, 'Brownie', 6.50, 'img/Brownie.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="7"></div>
                 </div>
             </div>
-            <div class="menu-item">
+            <div class="menu-item" data-id="8" data-name="Torta de Limão" data-price="9.00" data-category="doces">
                 <img src="img/Torta de Limão.jpg" alt="Torta de Limão">
                 <div class="menu-item-content">
                     <h3>Torta de Limão</h3>
                     <p>Massa crocante com recheio cremoso de limão</p>
-                    <span class="price">R$ 9,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 9,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(8, 'Torta de Limão', 9.00, 'img/Torta de Limão.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="8"></div>
                 </div>
             </div>
-            <div class="menu-item">
+            <div class="menu-item" data-id="9" data-name="Bolo de Chocolate" data-price="7.00" data-category="doces">
                 <img src="img/Bolo de Chocolate.jpg" alt="Bolo de Chocolate">
                 <div class="menu-item-content">
                     <h3>Bolo de Chocolate</h3>
                     <p>Bolo caseiro com cobertura de ganache</p>
-                    <span class="price">R$ 7,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 7,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(9, 'Bolo de Chocolate', 7.00, 'img/Bolo de Chocolate.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="9"></div>
                 </div>
             </div>
         </div>
 
         <div class="menu-items hidden" id="salgados">
-            <div class="menu-item">
+            <div class="menu-item" data-id="10" data-name="Croissant" data-price="8.50" data-category="salgados">
                 <img src="img/Croissant.jpg" alt="Croissant">
                 <div class="menu-item-content">
                     <h3>Croissant</h3>
                     <p>Massa folhada crocante com manteiga</p>
-                    <span class="price">R$ 8,50</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 8,50</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(10, 'Croissant', 8.50, 'img/Croissant.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="10"></div>
                 </div>
             </div>
-            <div class="menu-item">
+            <div class="menu-item" data-id="11" data-name="Pão de Queijo" data-price="5.00" data-category="salgados">
                 <img src="img/pao-queijo.jpg" alt="Pão de Queijo">
                 <div class="menu-item-content">
                     <h3>Pão de Queijo</h3>
                     <p>Quentinho e macio, feito na hora</p>
-                    <span class="price">R$ 5,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 5,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(11, 'Pão de Queijo', 5.00, 'img/pao-queijo.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="11"></div>
                 </div>
             </div>
-            <div class="menu-item">
+            <div class="menu-item" data-id="12" data-name="Quiche Lorraine" data-price="10.00" data-category="salgados">
                 <img src="img/Quiche Lorraine.jpg" alt="Quiche Lorraine">
                 <div class="menu-item-content">
                     <h3>Quiche Lorraine</h3>
                     <p>Massa crocante com recheio de bacon e queijo</p>
-                    <span class="price">R$ 10,00</span>
+                    <div class="item-footer">
+                        <span class="price">R$ 10,00</span>
+                        <div class="item-actions">
+                            <button class="btn-add-cart" onclick="addToCart(12, 'Quiche Lorraine', 10.00, 'img/Quiche Lorraine.jpg')">
+                                <i class="fas fa-cart-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ratings-container" data-product-id="12"></div>
                 </div>
             </div>
         </div>
@@ -228,24 +328,168 @@
         </div>
     </section>
 
-    <footer id="contato">
+    <!-- Carrinho de Compras -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Carrinho</h2>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Seu carrinho está vazio</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: <span id="cartTotal">R$ 0,00</span></strong>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn" disabled>Finalizar Pedido</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Modal de Checkout -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h2>Finalizar Pedido</h2>
+                <span class="checkout-close" id="checkoutClose">&times;</span>
+            </div>
+            <div class="checkout-body">
+                <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="customerName">Nome Completo *</label>
+                    <input type="text" id="customerName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">E-mail *</label>
+                    <input type="email" id="customerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Telefone *</label>
+                    <input type="tel" id="customerPhone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Pedido *</label>
+                    <div class="delivery-options">
+                        <label class="delivery-option">
+                            <input type="radio" name="deliveryType" value="retirada" id="deliveryRetirada" required>
+                            <div class="delivery-option-content">
+                                <i class="fas fa-walking"></i>
+                                <span>Retirada</span>
+                                <small>Buscar no balcão</small>
+                            </div>
+                        </label>
+                        <label class="delivery-option">
+                            <input type="radio" name="deliveryType" value="consumo" id="deliveryConsumo" required>
+                            <div class="delivery-option-content">
+                                <i class="fas fa-utensils"></i>
+                                <span>Consumo no Local</span>
+                                <small>Servir na mesa</small>
+                            </div>
+                        </label>
+                        <label class="delivery-option">
+                            <input type="radio" name="deliveryType" value="entrega" id="deliveryEntrega" required>
+                            <div class="delivery-option-content">
+                                <i class="fas fa-truck"></i>
+                                <span>Entrega</span>
+                                <small>Entregar no endereço</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group" id="addressGroup" style="display: none;">
+                    <label for="customerAddress">Endereço de Entrega *</label>
+                    <input type="text" id="customerAddress" name="address" placeholder="Rua, número, bairro, cidade">
+                </div>
+                <div class="form-group">
+                    <label for="orderNotes">Observações</label>
+                    <textarea id="orderNotes" name="notes" rows="3" placeholder="Alguma observação especial? (opcional)"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Método de Pagamento *</label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="">Selecione...</option>
+                        <option value="cartao">Cartão de Crédito/Débito</option>
+                        <option value="pix">PIX</option>
+                        <option value="dinheiro">Dinheiro (Na entrega)</option>
+                    </select>
+                </div>
+                <div id="paymentDetails" style="display: none;">
+                    <div class="form-group">
+                        <label for="cardNumber">Número do Cartão</label>
+                        <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="cardExpiry">Validade</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCVC">CVC</label>
+                            <input type="text" id="cardCVC" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-summary">
+                    <h3>Resumo do Pedido</h3>
+                    <div id="checkoutSummary"></div>
+                    <div class="checkout-total">
+                        <strong>Total: <span id="checkoutTotal">R$ 0,00</span></strong>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit-order">
+                    <i class="fas fa-check-circle"></i> Confirmar Pedido e Pagamento
+                </button>
+            </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção de Contato com Formulário -->
+    <section class="section contact-section" id="contato">
+        <h2 class="section-title">Entre em Contato</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Informações de Contato</h3>
+                <p><i class="fas fa-envelope"></i> contato@cafeaconchego.com</p>
+                <p><i class="fas fa-phone"></i> (11) 1234-5678</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua do Café, 123 - São Paulo, SP</p>
+                <div class="footer-social">
+                    <h3>Siga-nos</h3>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <h3>Envie sua Mensagem</h3>
+                <div class="form-group">
+                    <label for="contactName">Nome *</label>
+                    <input type="text" id="contactName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">E-mail *</label>
+                    <input type="email" id="contactEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactSubject">Assunto *</label>
+                    <input type="text" id="contactSubject" name="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactMessage">Mensagem *</label>
+                    <textarea id="contactMessage" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Mensagem</button>
+                <div id="contactMessageStatus"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
         <div class="footer-container">
             <div class="footer-brand">
                 <img src="img/favicon-32x32.png" alt="Café Aconchego" class="footer-logo">
                 <h2>Café Aconchego</h2>
                 <p>O melhor café da cidade, feito com carinho para você.</p>
-            </div>
-            <div class="footer-contact">
-                <h3>Contato</h3>
-                <p><i class="fas fa-envelope"></i> contato@cafeaconchego.com</p>
-                <p><i class="fas fa-phone"></i> (11) 1234-5678</p>
-                <p><i class="fas fa-map-marker-alt"></i> Rua do Café, 123 - São Paulo, SP</p>
-            </div>
-            <div class="footer-social">
-                <h3>Siga-nos</h3>
-                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
             </div>
         </div>
         <div class="footer-bottom">

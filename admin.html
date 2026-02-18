@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Café Aconchego</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fas fa-coffee"></i>
+                <h1>Café Aconchego</h1>
+                <p>Painel Administrativo</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Usuário</label>
+                    <input type="text" id="adminUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Senha</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <button type="submit" class="btn-login">Entrar</button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Painel Principal -->
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-coffee"></i>
+                <h2>Café Aconchego</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i> Pedidos
+                    <span class="badge" id="ordersBadge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-section="ratings">
+                    <i class="fas fa-star"></i> Avaliações
+                </a>
+                <a href="#" class="nav-item" data-section="contacts">
+                    <i class="fas fa-envelope"></i> Mensagens
+                    <span class="badge" id="contactsBadge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i> Configurações
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-actions">
+                    <span class="user-info" id="userInfo">Admin</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #4caf50;">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Total de Pedidos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #2196f3;">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">R$ 0,00</h3>
+                            <p>Receita Total</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #ff9800;">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRatings">0</h3>
+                            <p>Avaliações</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #f44336;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="unreadContacts">0</h3>
+                            <p>Mensagens Não Lidas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Pedidos Recentes</h3>
+                        <div id="recentOrders"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Status dos Pedidos</h3>
+                        <div id="ordersStatus"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section class="content-section" id="orders">
+                <div class="section-header">
+                    <h2>Gerenciar Pedidos</h2>
+                    <div class="filters">
+                        <select id="orderStatusFilter">
+                            <option value="all">Todos os Status</option>
+                            <option value="pendente">Pendente</option>
+                            <option value="processando">Processando</option>
+                            <option value="enviado">Enviado</option>
+                            <option value="entregue">Entregue</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Itens</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Tipo</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-state">Carregando pedidos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Ratings Section -->
+            <section class="content-section" id="ratings">
+                <div class="section-header">
+                    <h2>Gerenciar Avaliações</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Avaliação</th>
+                                <th>Comentário</th>
+                                <th>Cliente</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ratingsTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Carregando avaliações...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Contacts Section -->
+            <section class="content-section" id="contacts">
+                <div class="section-header">
+                    <h2>Mensagens de Contato</h2>
+                    <div class="filters">
+                        <select id="contactFilter">
+                            <option value="all">Todas</option>
+                            <option value="unread">Não Lidas</option>
+                            <option value="read">Lidas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Assunto</th>
+                                <th>Mensagem</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactsTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">Carregando mensagens...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="content-section" id="settings">
+                <div class="section-header">
+                    <h2>Configurações</h2>
+                </div>
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-credit-card"></i> Gateway de Pagamento</h3>
+                        <form id="paymentSettingsForm">
+                            <div class="form-group">
+                                <label>Provedor</label>
+                                <select id="paymentProvider">
+                                    <option value="stripe">Stripe</option>
+                                    <option value="mercadopago">Mercado Pago</option>
+                                    <option value="pagseguro">PagSeguro</option>
+                                    <option value="simulado">Simulado (Desenvolvimento)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Chave Pública</label>
+                                <input type="text" id="paymentPublicKey" placeholder="pk_test_...">
+                            </div>
+                            <div class="form-group">
+                                <label>Chave Secreta</label>
+                                <input type="password" id="paymentSecretKey" placeholder="sk_test_...">
+                            </div>
+                            <button type="submit" class="btn-save">Salvar Configurações</button>
+                        </form>
+                    </div>
+                    <div class="settings-card">
+                        <h3><i class="fas fa-user-shield"></i> Segurança</h3>
+                        <form id="securitySettingsForm">
+                            <div class="form-group">
+                                <label>Alterar Senha</label>
+                                <input type="password" id="newPassword" placeholder="Nova senha">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirmar Senha</label>
+                                <input type="password" id="confirmPassword" placeholder="Confirmar senha">
+                            </div>
+                            <button type="submit" class="btn-save">Alterar Senha</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para Detalhes do Pedido -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="modal-close" id="orderModalClose">&times;</span>
+            <h2>Detalhes do Pedido</h2>
+            <div id="orderModalContent"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+
