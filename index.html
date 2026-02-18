@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Café Aconchego - O melhor café da cidade">
+    <meta name="theme-color" content="#2c1810">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no">
+    
+    <title>Café Aconchego</title>
+    
+    <!-- Preload de fontes e recursos críticos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Favicon para diferentes dispositivos -->
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Polyfills para navegadores antigos -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=default,IntersectionObserver"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <img src="img/logo.svg" alt="Logo Café Aconchego" style="height: 38px; width: 38px; display: block;">
+                <div class="logo">Café Aconchego</div>
+            </div>
+            <div class="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#menu">Menu</a>
+                <a href="#ambiente">Ambiente</a>
+                <a href="#eventos">Eventos</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </nav>
+    </header>
+    <canvas id="coffee-smoke"></canvas>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Bem-vindo ao Café Aconchego</h1>
+            <p>Um espaço acolhedor para saborear momentos especiais com o melhor café</p>
+            <a href="#menu" class="btn">Conheça Nosso Menu</a>
+        </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+        <h2 class="section-title">Nosso Menu</h2>
+        
+        <div class="menu-categories">
+            <button class="menu-category active" data-category="cafe">Cafés</button>
+            <button class="menu-category" data-category="bebidas">Bebidas</button>
+            <button class="menu-category" data-category="doces">Doces</button>
+            <button class="menu-category" data-category="salgados">Salgados</button>
+        </div>
+
+        <div class="menu-items" id="cafe">
+            <div class="menu-item">
+                <img src="img/Espresso Tradicional.jpg" alt="Espresso Tradicional">
+                <div class="menu-item-content">
+                    <h3>Espresso Tradicional</h3>
+                    <p>Café puro e encorpado, perfeito para os amantes de café forte</p>
+                    <span class="price">R$ 5,00</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="img/Cappuccino Italiano.jpg" alt="Cappuccino Italiano">
+                <div class="menu-item-content">
+                    <h3>Cappuccino Italiano</h3>
+                    <p>Café espresso com leite vaporizado e espuma cremosa</p>
+                    <span class="price">R$ 8,00</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="img/Latte Art.jpg" alt="Latte Art">
+                <div class="menu-item-content">
+                    <h3>Latte Art</h3>
+                    <p>Café com leite decorado artisticamente</p>
+                    <span class="price">R$ 9,00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-items hidden" id="bebidas">
+            <div class="menu-item">
+                <img src="img/Limonada Suíça.jpg" alt="Limonada Suíça">
+                <div class="menu-item-content">
+                    <h3>Limonada Suíça</h3>
+                    <p>Limão siciliano batido com gelo e hortelã</p>
+                    <span class="price">R$ 12,00</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="img/Smoothie de Frutas.jpg" alt="Smoothie de Frutas">
+                <div class="menu-item-content">
+                    <h3>Smoothie de Frutas</h3>
+                    <p>Mix de frutas frescas batidas com iogurte</p>
+                    <span class="price">R$ 14,00</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="img/Chá Gelado.jpg" alt="Chá Gelado">
+                <div class="menu-item-content">
+                    <h3>Chá Gelado</h3>
+                    <p>Chá natural com frutas cítricas</p>
+                    <span class="price">R$ 8,00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-items hidden" id="doces">
+            <div class="menu-item">
+                <img src="img/Brownie.jpg" alt="Brownie">
+                <div class="menu-item-content">
+                    <h3>Brownie</h3>
+                    <p>Chocolate meio amargo com nozes</p>
+                    <span class="price">R$ 6,50</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="img/Torta de Limão.jpg" alt="Torta de Limão">
+                <div class="menu-item-content">
+                    <h3>Torta de Limão</h3>
+                    <p>Massa crocante com recheio cremoso de limão</p>
+                    <span class="price">R$ 9,00</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="img/Bolo de Chocolate.jpg" alt="Bolo de Chocolate">
+                <div class="menu-item-content">
+                    <h3>Bolo de Chocolate</h3>
+                    <p>Bolo caseiro com cobertura de ganache</p>
+                    <span class="price">R$ 7,00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-items hidden" id="salgados">
+            <div class="menu-item">
+                <img src="img/Croissant.jpg" alt="Croissant">
+                <div class="menu-item-content">
+                    <h3>Croissant</h3>
+                    <p>Massa folhada crocante com manteiga</p>
+                    <span class="price">R$ 8,50</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="img/pao-queijo.jpg" alt="Pão de Queijo">
+                <div class="menu-item-content">
+                    <h3>Pão de Queijo</h3>
+                    <p>Quentinho e macio, feito na hora</p>
+                    <span class="price">R$ 5,00</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="img/Quiche Lorraine.jpg" alt="Quiche Lorraine">
+                <div class="menu-item-content">
+                    <h3>Quiche Lorraine</h3>
+                    <p>Massa crocante com recheio de bacon e queijo</p>
+                    <span class="price">R$ 10,00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="ambiente">
+        <h2 class="section-title">Nosso Ambiente</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="img/cafe-1.jfif" alt="Ambiente">
+                <div class="card-content">
+                    <h3>Espaço Acolhedor</h3>
+                    <p>Ambiente confortável e aconchegante para relaxar.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="img/cafe-3.jfif" alt="Ambiente">
+                <div class="card-content">
+                    <h3>Área Externa</h3>
+                    <p>Jardim agradável para aproveitar dias ensolarados.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="img/cafe-2.jfif" alt="Ambiente">
+                <div class="card-content">
+                    <h3>Espaço Trabalho</h3>
+                    <p>Área dedicada para trabalho com Wi-Fi gratuito.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="eventos">
+        <h2 class="section-title">Eventos</h2>
+        <div class="cards">
+            <div class="card">
+                <img src="img/jazz.jfif" alt="Evento">
+                <div class="card-content">
+                    <h3>Noites Musicais</h3>
+                    <p>Música ao vivo em um ambiente acolhedor.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="img/work.jfif" alt="Evento">
+                <div class="card-content">
+                    <h3>Workshop de Café</h3>
+                    <p>Aprenda sobre diferentes métodos de preparo.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="img/degustar.jfif" alt="Evento">
+                <div class="card-content">
+                    <h3>Degustações</h3>
+                    <p>Experimente nossos novos produtos e blends.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <img src="img/favicon-32x32.png" alt="Café Aconchego" class="footer-logo">
+                <h2>Café Aconchego</h2>
+                <p>O melhor café da cidade, feito com carinho para você.</p>
+            </div>
+            <div class="footer-contact">
+                <h3>Contato</h3>
+                <p><i class="fas fa-envelope"></i> contato@cafeaconchego.com</p>
+                <p><i class="fas fa-phone"></i> (11) 1234-5678</p>
+                <p><i class="fas fa-map-marker-alt"></i> Rua do Café, 123 - São Paulo, SP</p>
+            </div>
+            <div class="footer-social">
+                <h3>Siga-nos</h3>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Café Aconchego. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
